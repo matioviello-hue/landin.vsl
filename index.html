@@ -1,12 +1,1049 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Landing VSL</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digitaliza tu Barbería | Matias Oviedo</title>
+  <meta name="description" content="El ecosistema que ya transformó más de 50 barberías. Triplicá tus ingresos o armá tu negocio digital en 90 días.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;0,9..40,900;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bordo: #8B1A2F;
+      --bordo-h: #A82038;
+      --bordo-glow: #D44060;
+      --bordo-dim: rgba(139,26,47,0.14);
+      --bordo-border: rgba(139,26,47,0.28);
+      --gold: #C9A84C;
+      --bg: #080808;
+      --bg2: #0E0E0E;
+      --surf: #141414;
+      --surf2: #1C1C1C;
+      --surf3: #242424;
+      --text: #FFFFFF;
+      --text2: #CCCCCC;
+      --muted: #888888;
+      --r: 12px;
+      --r-lg: 20px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      line-height: 1.6; overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* — Scroll progress bar — */
+    .scroll-prog {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0;
+      background: linear-gradient(90deg, var(--bordo), var(--bordo-glow));
+      box-shadow: 0 0 12px rgba(212,64,96,.6); z-index: 9999;
+      transition: width .08s linear;
+    }
+
+    /* — Typography — */
+    .t-xl  { font-size: clamp(2rem, 5.5vw, 3.6rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.03em; }
+    .t-lg  { font-size: clamp(1.65rem, 3.8vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    .t-md  { font-size: clamp(1.15rem, 2.5vw, 1.55rem); font-weight: 700; line-height: 1.25; }
+    .red   {
+      color: var(--bordo-glow);
+      text-shadow:
+        0 0 12px rgba(212,64,96,.5),
+        0 0 24px rgba(212,64,96,.25);
+      animation: neonPulse 3.5s ease-in-out infinite;
+      position: relative;
+    }
+    @keyframes neonPulse {
+      0%, 100% {
+        text-shadow:
+          0 0 12px rgba(212,64,96,.5),
+          0 0 24px rgba(212,64,96,.25);
+      }
+      50% {
+        text-shadow:
+          0 0 18px rgba(212,64,96,.75),
+          0 0 36px rgba(212,64,96,.45),
+          0 0 50px rgba(212,64,96,.2);
+      }
+    }
+    .gold  { color: var(--gold); }
+    .muted { color: var(--muted); }
+    .tc    { text-align: center; }
+
+    /* — Layout — */
+    .wrap  { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .sec   { padding: 88px 0; }
+
+    /* — Eyebrow — */
+    .eyebrow {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--bordo-glow);
+      background: rgba(139,26,47,0.1); border: 1px solid rgba(139,26,47,0.3);
+      padding: 6px 14px; border-radius: 100px; margin-bottom: 14px;
+      box-shadow: 0 0 24px rgba(212,64,96,.1), inset 0 0 12px rgba(212,64,96,.06);
+    }
+
+    /* — Divider — */
+    .div   { width: 40px; height: 3px; background: var(--bordo); border-radius: 2px; margin: 16px 0 32px; box-shadow: 0 0 12px rgba(212,64,96,.6); }
+    .div.c { margin: 16px auto 32px; }
+
+    /* — Button — */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--bordo); color: #fff;
+      padding: 16px 34px; border-radius: 10px;
+      font-weight: 700; font-size: 0.88rem; letter-spacing: 0.08em;
+      text-transform: uppercase; cursor: pointer; border: none;
+      transition: background .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
+      box-shadow:
+        0 4px 24px rgba(139,26,47,.4),
+        0 0 24px rgba(212,64,96,.15),
+        inset 0 1px 0 rgba(255,255,255,.1);
+      white-space: nowrap;
+      position: relative; overflow: hidden;
+    }
+    .btn::before {
+      content: ''; position: absolute; top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent);
+      transition: left .6s var(--ease);
+    }
+    .btn:hover {
+      background: var(--bordo-h); transform: translateY(-3px);
+      box-shadow:
+        0 12px 40px rgba(139,26,47,.55),
+        0 0 40px rgba(212,64,96,.3),
+        inset 0 1px 0 rgba(255,255,255,.15);
+    }
+    .btn:hover::before { left: 100%; }
+    .btn.lg   { padding: 20px 46px; font-size: 0.96rem; }
+    .btn.inv  { background: #fff; color: var(--bordo); box-shadow: 0 4px 24px rgba(0,0,0,.3), 0 0 30px rgba(255,255,255,.1); }
+    .btn.inv:hover { background: #f5f5f5; box-shadow: 0 12px 40px rgba(0,0,0,.4), 0 0 40px rgba(255,255,255,.2); }
+
+    /* — Nav — */
+    .nav {
+      position: sticky; top: 0; z-index: 998;
+      background: rgba(8,8,8,.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,.06); padding: 14px 0;
+      transition: background .4s var(--ease);
+    }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-logo {
+      font-size: .9rem; font-weight: 900; letter-spacing: .07em; text-transform: uppercase;
+      transition: transform .3s var(--ease);
+    }
+    .nav-logo:hover { transform: scale(1.02); }
+    .nav-logo span { color: var(--bordo-glow); text-shadow: 0 0 14px rgba(212,64,96,.5); }
+    #nav-btn { display: none; opacity: 0; transform: translateY(-10px); transition: opacity .4s var(--ease), transform .4s var(--ease); }
+    #nav-btn.show { display: inline-flex; opacity: 1; transform: translateY(0); }
+
+    /* — Hero — */
+    .hero { padding: 80px 0 88px; text-align: center; position: relative; overflow: hidden; }
+    .hero-glow {
+      position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+      width: 800px; height: 560px; pointer-events: none;
+      background: radial-gradient(ellipse, rgba(139,26,47,.22) 0%, transparent 65%);
+      animation: floatGlow 10s ease-in-out infinite;
+    }
+    .hero-glow.s2 {
+      width: 400px; height: 400px; left: 20%; top: 150px;
+      background: radial-gradient(circle, rgba(212,64,96,.12) 0%, transparent 70%);
+      animation: floatGlow 14s ease-in-out infinite reverse;
+    }
+    .hero-glow.s3 {
+      width: 400px; height: 400px; right: 15%; left: auto; top: 200px;
+      background: radial-gradient(circle, rgba(212,64,96,.1) 0%, transparent 70%);
+      animation: floatGlow 16s ease-in-out infinite;
+    }
+    @keyframes floatGlow {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-30px); }
+    }
+    .hero-cont { position: relative; z-index: 1; }
+    .hero-title { margin-bottom: 22px; max-width: 820px; margin-left: auto; margin-right: auto; }
+    .hero-sub   { font-size: 1.06rem; color: var(--text2); max-width: 580px; margin: 0 auto 46px; }
+
+    /* — Video — */
+    .vid-wrap {
+      max-width: 820px; margin: 0 auto 44px; position: relative;
+      border-radius: 18px; overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(139,26,47,.4),
+        0 40px 100px rgba(0,0,0,.7),
+        0 0 80px rgba(139,26,47,.22);
+      transition: box-shadow .5s var(--ease), transform .5s var(--ease);
+    }
+    .vid-wrap:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 0 0 1px rgba(139,26,47,.6),
+        0 50px 120px rgba(0,0,0,.8),
+        0 0 100px rgba(139,26,47,.35);
+    }
+    .vid-wrap::before { content: ''; display: block; padding-top: 56.25%; }
+    .vid-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+
+    /* — Stats bar — */
+    .stats-bar {
+      background: var(--surf);
+      border-top: 1px solid rgba(255,255,255,.05);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+      padding: 32px 0; position: relative; overflow: hidden;
+    }
+    .stats-bar::before {
+      content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 800px; height: 200px;
+      background: radial-gradient(ellipse, rgba(139,26,47,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .stats-in { display: flex; justify-content: center; gap: 80px; flex-wrap: wrap; position: relative; }
+    .stat-item { text-align: center; transition: transform .4s var(--ease); }
+    .stat-item:hover { transform: translateY(-3px); }
+    .stat-n  {
+      font-size: 2rem; font-weight: 900; color: var(--bordo-glow); line-height: 1;
+      text-shadow: 0 0 18px rgba(212,64,96,.55), 0 0 36px rgba(212,64,96,.25);
+    }
+    .stat-l  { font-size: .72rem; color: var(--muted); letter-spacing: .07em; text-transform: uppercase; margin-top: 6px; font-weight: 600; }
+
+    /* — Pain — */
+    .pain-sec { background: var(--bg2); position: relative; overflow: hidden; }
+    .pain-sec::before {
+      content: ''; position: absolute; top: 50%; left: 0; transform: translateY(-50%);
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(139,26,47,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .pain-list { display: grid; gap: 14px; max-width: 680px; margin: 0 auto; position: relative; }
+    .pain-item {
+      display: flex; gap: 16px; align-items: center;
+      background: var(--surf); border: 1px solid rgba(255,255,255,.06);
+      padding: 18px 22px; border-radius: var(--r);
+      transition: border-color .4s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease);
+      position: relative; overflow: hidden;
+    }
+    .pain-item::before {
+      content: ''; position: absolute; inset: 0; border-radius: var(--r);
+      background: radial-gradient(400px circle at var(--mx,50%) var(--my,50%), rgba(212,64,96,.1) 0%, transparent 60%);
+      opacity: 0; transition: opacity .4s var(--ease); pointer-events: none;
+    }
+    .pain-item:hover {
+      border-color: rgba(139,26,47,.5);
+      transform: translateX(6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.4), 0 0 24px rgba(139,26,47,.15);
+    }
+    .pain-item:hover::before { opacity: 1; }
+    .pain-item:hover .pain-ico { background: rgba(139,26,47,.25); border-color: rgba(212,64,96,.6); box-shadow: 0 0 20px rgba(212,64,96,.4); transform: scale(1.08); }
+    .pain-ico {
+      width: 42px; height: 42px; min-width: 42px; border-radius: 10px;
+      background: rgba(139,26,47,.12); border: 1px solid rgba(139,26,47,.28);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--bordo-glow); flex-shrink: 0;
+      transition: all .4s var(--ease);
+    }
+    .pain-ico svg { width: 20px; height: 20px; }
+    .pain-t { font-size: .95rem; color: var(--text2); }
+
+    /* — Promise — */
+    .promise-sec { background: var(--bg); position: relative; overflow: hidden; }
+    .promise-sec::before {
+      content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 900px; height: 400px;
+      background: radial-gradient(ellipse, rgba(139,26,47,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .promise-box {
+      max-width: 740px; margin: 0 auto; text-align: center;
+      background: linear-gradient(135deg, rgba(139,26,47,.12) 0%, rgba(139,26,47,.03) 100%);
+      border: 1px solid rgba(139,26,47,.3); border-radius: 24px; padding: 56px 48px;
+      position: relative; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,.4), 0 0 48px rgba(139,26,47,.1), inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    .promise-box::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(212,64,96,.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .promise-q { font-size: clamp(1.05rem, 2.5vw, 1.32rem); line-height: 1.72; color: #DDD; font-style: italic; position: relative; }
+    .promise-q strong { color: #fff; font-style: normal; }
+
+    /* — Outcomes — */
+    .outcomes-sec { background: var(--bg2); }
+    .outcomes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .out-card {
+      background: var(--surf); border: 1px solid rgba(255,255,255,.06);
+      border-radius: var(--r); padding: 30px 26px;
+      transition: border-color .5s var(--ease), transform .5s var(--ease), box-shadow .5s var(--ease);
+      position: relative; overflow: hidden;
+    }
+    .out-card::before {
+      content: ''; position: absolute; inset: 0; border-radius: var(--r);
+      background: radial-gradient(450px circle at var(--mx,50%) var(--my,50%), rgba(212,64,96,.1) 0%, transparent 50%);
+      opacity: 0; transition: opacity .5s var(--ease); pointer-events: none;
+    }
+    .out-card:hover {
+      border-color: rgba(139,26,47,.45); transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 36px rgba(139,26,47,.18);
+    }
+    .out-card:hover::before { opacity: 1; }
+    .out-card:hover .out-n {
+      opacity: .6; color: var(--bordo-glow);
+      text-shadow: 0 0 24px rgba(212,64,96,.5);
+    }
+    .out-n  {
+      font-size: 2.4rem; font-weight: 900; color: var(--bordo); opacity: .25; line-height: 1; margin-bottom: 14px;
+      transition: opacity .5s var(--ease), color .5s var(--ease), text-shadow .5s var(--ease);
+    }
+    .out-ti { font-weight: 700; font-size: 1rem; margin-bottom: 8px; position: relative; }
+    .out-de { font-size: .87rem; color: var(--muted); line-height: 1.65; position: relative; }
+
+    /* — Mid stripe — */
+    @keyframes stripeShift {
+      0%, 100% { background-position: 0% 50%; }
+      50%       { background-position: 100% 50%; }
+    }
+    @keyframes shimmerStripe {
+      0%   { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+      8%   { opacity: 1; }
+      92%  { opacity: 1; }
+      100% { transform: translateX(340%) skewX(-18deg); opacity: 0; }
+    }
+    @keyframes orbPulse {
+      0%, 100% { transform: translate(-50%,-50%) scale(1);   opacity: .55; }
+      50%       { transform: translate(-42%,-58%) scale(1.4); opacity: .9;  }
+    }
+    @keyframes orbPulse2 {
+      0%, 100% { transform: translate(-50%,-50%) scale(1);   opacity: .3; }
+      50%       { transform: translate(-58%,-42%) scale(1.3); opacity: .6; }
+    }
+
+    .stripe {
+      background:
+        linear-gradient(135deg, rgba(0,0,0,.3) 0%, transparent 55%),
+        linear-gradient(-45deg, #5A0A1E, var(--bordo), #C42040, var(--bordo-h), #8B1A2F, #5A0A1E);
+      background-size: 100% 100%, 350% 350%;
+      padding: 62px 0; text-align: center; position: relative; overflow: hidden;
+      animation: stripeShift 11s ease infinite;
+    }
+
+    /* — Shimmer beam — */
+    .stripe::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 32%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.13), transparent);
+      animation: shimmerStripe 7s ease-in-out infinite;
+      pointer-events: none; z-index: 0;
+    }
+
+    /* — Floating orb izquierda — */
+    .stripe::after {
+      content: ''; position: absolute; top: 50%; left: 30%;
+      transform: translate(-50%,-50%);
+      width: 500px; height: 300px;
+      background: radial-gradient(ellipse, rgba(255,255,255,.1) 0%, transparent 65%);
+      pointer-events: none; z-index: 0;
+      animation: orbPulse 9s ease-in-out infinite;
+    }
+
+    /* — Segundo orb derecha (via JS-less extra div) — */
+    .stripe-orb2 {
+      position: absolute; top: 50%; right: 10%;
+      transform: translate(50%,-50%);
+      width: 400px; height: 250px;
+      background: radial-gradient(ellipse, rgba(212,64,96,.18) 0%, transparent 65%);
+      pointer-events: none; z-index: 0;
+      animation: orbPulse2 12s ease-in-out infinite;
+    }
+
+    .stripe > * { position: relative; z-index: 1; }
+    .stripe-lab { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; opacity: .75; margin-bottom: 10px; font-weight: 600; }
+    .stripe-ti  { font-weight: 800; font-size: clamp(1.15rem, 2.6vw, 1.55rem); margin-bottom: 30px; text-shadow: 0 2px 18px rgba(0,0,0,.4); }
+
+    /* — Testimonials — */
+    .testi-sec { background: var(--bg); position: relative; overflow: hidden; }
+    .testi-sec::before {
+      content: ''; position: absolute; top: 30%; left: 0;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(139,26,47,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .testi-sec::after {
+      content: ''; position: absolute; bottom: 10%; right: 0;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(139,26,47,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .testi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative; }
+    .testi-card {
+      background: var(--surf); border: 1px solid rgba(255,255,255,.07);
+      border-radius: 16px; overflow: hidden;
+      transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s var(--ease);
+      position: relative;
+    }
+    .testi-card::before {
+      content: ''; position: absolute; inset: 0; border-radius: 16px;
+      background: radial-gradient(500px circle at var(--mx,50%) var(--my,50%), rgba(212,64,96,.12) 0%, transparent 50%);
+      opacity: 0; transition: opacity .5s var(--ease); pointer-events: none; z-index: 1;
+    }
+    .testi-card:hover {
+      transform: translateY(-8px) scale(1.01); border-color: rgba(139,26,47,.4);
+      box-shadow: 0 36px 80px rgba(0,0,0,.6), 0 0 48px rgba(139,26,47,.18);
+    }
+    .testi-card:hover::before { opacity: 1; }
+    .testi-card:hover .testi-img { transform: scale(1.05); }
+    .testi-img-wrap { width: 100%; height: 220px; overflow: hidden; background: var(--surf2); position: relative; }
+    .testi-img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;
+      transition: transform .8s var(--ease);
+    }
+    .testi-img-wrap::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 60px;
+      background: linear-gradient(to bottom, transparent, var(--surf));
+      pointer-events: none;
+    }
+    .testi-ph  { width: 100%; height: 220px; background: var(--surf2); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+    .testi-body { padding: 22px; position: relative; z-index: 2; }
+    .testi-res {
+      background: rgba(139,26,47,.12); border: 1px solid rgba(139,26,47,.28);
+      border-radius: 8px; padding: 10px 14px; margin-bottom: 14px;
+      font-size: .76rem; font-weight: 600; color: var(--bordo-glow); line-height: 1.55;
+      box-shadow: inset 0 0 14px rgba(212,64,96,.08);
+    }
+    .testi-q  { font-size: .85rem; color: #BBB; line-height: 1.72; margin-bottom: 16px; }
+    .testi-na { font-weight: 700; font-size: .88rem; }
+    .testi-ro { font-size: .73rem; color: var(--muted); margin-top: 2px; }
+
+    /* — Included — */
+    .incl-sec  { background: var(--bg2); position: relative; overflow: hidden; }
+    .incl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .inc-item  {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--surf); border: 1px solid rgba(255,255,255,.06);
+      border-radius: var(--r); padding: 22px 20px;
+      transition: border-color .4s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease);
+      position: relative; overflow: hidden;
+    }
+    .inc-item::before {
+      content: ''; position: absolute; inset: 0; border-radius: var(--r);
+      background: radial-gradient(350px circle at var(--mx,50%) var(--my,50%), rgba(212,64,96,.08) 0%, transparent 60%);
+      opacity: 0; transition: opacity .4s var(--ease); pointer-events: none;
+    }
+    .inc-item:hover {
+      border-color: rgba(139,26,47,.4);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0,0,0,.4), 0 0 24px rgba(139,26,47,.12);
+    }
+    .inc-item:hover::before { opacity: 1; }
+    .inc-item:hover .inc-ico {
+      transform: scale(1.1) rotate(-3deg);
+      background: rgba(139,26,47,.28);
+      box-shadow: 0 0 24px rgba(212,64,96,.35);
+    }
+    .inc-ico {
+      width: 44px; height: 44px; min-width: 44px; border-radius: 11px;
+      background: var(--bordo-dim); display: flex; align-items: center;
+      justify-content: center; font-size: 1.15rem; flex-shrink: 0;
+      transition: transform .4s var(--ease), background .4s var(--ease), box-shadow .4s var(--ease);
+      position: relative; z-index: 1;
+    }
+    .inc-ti { font-weight: 700; font-size: .9rem; margin-bottom: 4px; position: relative; z-index: 1; }
+    .inc-de { font-size: .78rem; color: var(--muted); line-height: 1.55; position: relative; z-index: 1; }
+
+    /* — About — */
+    .about-sec { background: var(--bg); position: relative; overflow: hidden; }
+    .about-sec::before {
+      content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 700px; height: 400px;
+      background: radial-gradient(ellipse, rgba(139,26,47,.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .about-box { max-width: 700px; margin: 0 auto; text-align: center; position: relative; }
+    .about-box p { color: var(--text2); font-size: .96rem; line-height: 1.78; margin-bottom: 14px; }
+    .about-sts { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+    .about-st { transition: transform .4s var(--ease); }
+    .about-st:hover { transform: translateY(-4px); }
+    .about-st strong {
+      display: block; font-size: 1.7rem; font-weight: 900; color: var(--bordo-glow);
+      text-shadow: 0 0 18px rgba(212,64,96,.5);
+    }
+    .about-st span   { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+
+    /* — Final CTA — */
+    .fcta { padding: 128px 0; text-align: center; position: relative; overflow: hidden; }
+    .fcta::before {
+      content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 1100px; height: 700px; pointer-events: none;
+      background: radial-gradient(ellipse, rgba(139,26,47,.18) 0%, transparent 65%);
+      animation: floatGlow 12s ease-in-out infinite;
+    }
+    .fcta > * { position: relative; }
+    .fcta-ti  { margin-bottom: 18px; max-width: 660px; margin-left: auto; margin-right: auto; }
+    .fcta-sub { font-size: 1.02rem; color: var(--text2); max-width: 480px; margin: 0 auto 44px; }
+    .fcta-note { margin-top: 18px; font-size: .78rem; color: var(--muted); }
+
+    /* — Footer — */
+    footer { background: var(--surf); border-top: 1px solid rgba(255,255,255,.06); padding: 28px 0; text-align: center; }
+    footer p { font-size: .76rem; color: var(--muted); }
+
+    /* — Animations (scroll reveal) — */
+    .fu { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+    .fu.v { opacity: 1; transform: translateY(0); }
+    .fu.scale { transform: translateY(40px) scale(.96); }
+    .fu.scale.v { transform: translateY(0) scale(1); }
+
+    .stagger > * { opacity: 0; transform: translateY(30px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+    .stagger.v > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0s; }
+    .stagger.v > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: .08s; }
+    .stagger.v > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: .16s; }
+    .stagger.v > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: .24s; }
+    .stagger.v > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: .32s; }
+    .stagger.v > *:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: .4s; }
+    .stagger.v > *:nth-child(7) { opacity: 1; transform: translateY(0); transition-delay: .48s; }
+    .stagger.v > *:nth-child(8) { opacity: 1; transform: translateY(0); transition-delay: .56s; }
+    .stagger.v > *:nth-child(9) { opacity: 1; transform: translateY(0); transition-delay: .64s; }
+
+    /* — Responsive — */
+    @media (max-width: 960px) {
+      .outcomes-grid, .incl-grid { grid-template-columns: repeat(2, 1fr); }
+      .testi-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-in { gap: 48px; }
+    }
+    @media (max-width: 600px) {
+      .sec { padding: 64px 0; }
+      .hero { padding: 56px 0 72px; }
+      .outcomes-grid, .incl-grid, .testi-grid { grid-template-columns: 1fr; }
+      .promise-box { padding: 38px 24px; }
+      .fcta { padding: 84px 0; }
+      .about-sts { gap: 24px; }
+      .stats-in { gap: 28px; }
+    }
+
+    /* ═══════════════════════════════════════════════════
+       PREMIUM VISUAL LAYER — UI/UX PRO MAX
+    ═══════════════════════════════════════════════════ */
+
+    /* — Noise / grain texture (premium OLED feel) — */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.022;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    /* — Font weight tuning for DM Sans — */
+    .t-xl { letter-spacing: -0.035em; }
+    .t-lg { letter-spacing: -0.025em; }
+    .t-md { letter-spacing: -0.015em; }
+
+    /* — Eyebrow: richer badge — */
+    .eyebrow {
+      background: linear-gradient(135deg, rgba(139,26,47,.14) 0%, rgba(212,64,96,.06) 100%);
+      box-shadow:
+        0 0 28px rgba(212,64,96,.1),
+        inset 0 1px 0 rgba(255,255,255,.07),
+        inset 0 0 16px rgba(212,64,96,.06);
+    }
+
+    /* — Dividers: gradient instead of solid — */
+    .div {
+      width: 44px;
+      background: linear-gradient(90deg, var(--bordo) 0%, var(--bordo-glow) 100%);
+      box-shadow: 0 0 16px rgba(212,64,96,.5), 0 0 4px rgba(212,64,96,.8);
+    }
+
+    /* — Stats bar — */
+    .stats-bar {
+      border-top-color: rgba(139,26,47,.22);
+      border-bottom-color: rgba(139,26,47,.22);
+    }
+    .stat-n {
+      font-size: 2.6rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    .stat-item:hover .stat-n {
+      text-shadow:
+        0 0 24px rgba(212,64,96,.75),
+        0 0 48px rgba(212,64,96,.4),
+        0 0 64px rgba(212,64,96,.2);
+    }
+
+    /* — Pain items: icon glow always-on subtle — */
+    .pain-ico {
+      box-shadow: 0 0 16px rgba(212,64,96,.08);
+    }
+
+    /* — Promise box: richer border + glow — */
+    .promise-box {
+      border-color: rgba(212,64,96,.22);
+      box-shadow:
+        0 32px 80px rgba(0,0,0,.55),
+        0 0 70px rgba(139,26,47,.15),
+        0 0 0 1px rgba(212,64,96,.08),
+        inset 0 1px 0 rgba(255,255,255,.07),
+        inset 0 -1px 0 rgba(139,26,47,.18);
+    }
+
+    /* — Outcome cards: number baseline glow — */
+    .out-n { text-shadow: 0 0 30px rgba(139,26,47,.2); }
+
+    /* — Testimonial result badge: richer — */
+    .testi-res {
+      background: linear-gradient(135deg, rgba(139,26,47,.18) 0%, rgba(212,64,96,.08) 100%);
+      border-color: rgba(212,64,96,.28);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.05),
+        inset 0 0 20px rgba(212,64,96,.1),
+        0 4px 12px rgba(0,0,0,.25);
+    }
+
+    /* — Included items: SVG icon styling — */
+    .inc-ico {
+      font-size: 0; /* hide any fallback text */
+      box-shadow: 0 0 20px rgba(212,64,96,.08);
+    }
+    .inc-ico svg {
+      width: 22px; height: 22px;
+      stroke: var(--bordo-glow);
+      fill: none;
+      stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8;
+      transition: stroke .4s var(--ease), filter .4s var(--ease);
+    }
+    .inc-item:hover .inc-ico svg {
+      stroke: #fff;
+      filter: drop-shadow(0 0 6px rgba(212,64,96,.7));
+    }
+
+    /* — About stats: card-style — */
+    .about-st {
+      background: var(--surf);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 14px;
+      padding: 22px 28px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.04);
+      transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+    }
+    .about-st:hover {
+      border-color: rgba(139,26,47,.35);
+      box-shadow: 0 16px 40px rgba(0,0,0,.4), 0 0 30px rgba(139,26,47,.12), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+
+    /* — Nav: richer blur — */
+    .nav { border-bottom-color: rgba(139,26,47,.15); }
+
+    /* — Footer: subtle top glow — */
+    footer {
+      border-top-color: rgba(139,26,47,.15);
+      background: linear-gradient(to bottom, var(--surf) 0%, rgba(20,20,20,.95) 100%);
+    }
+
+    /* — Scroll progress: thicker — */
+    .scroll-prog { height: 3px; }
+
+    /* — Prefers reduced motion — */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
-<body style="font-family: Arial; padding:40px;">
-  <h1>Landing VSL funcionando 🚀</h1>
-  <p>Consultoría digital para barberías.</p>
+<body>
+
+<div class="scroll-prog"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="wrap nav-in">
+    <div class="nav-logo">Digitaliza <span>tu Barbería</span></div>
+    <a id="nav-btn" href="agenda.html" class="btn" style="padding:10px 20px;font-size:.74rem;">
+      Agendá tu sesión →
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow s2"></div>
+  <div class="hero-glow s3"></div>
+  <div class="wrap hero-cont">
+    <div class="eyebrow fu">Ecosistema de resultados para barberías · Consultoría & Agencia</div>
+    <h1 class="t-xl hero-title fu">
+      Triplicá tus ingresos y construí una barbería que funcione <span class="red">sin depender de vos todos los días</span>
+    </h1>
+    <p class="hero-sub fu">
+      El ecosistema que ya transformó más de 50 barberías en Argentina, Uruguay y España. Desde consultoría 1:1 hasta ejecución total de agencia — nos adaptamos a lo que tu negocio necesita.
+    </p>
+
+    <div class="vid-wrap fu scale">
+      <iframe
+        src="https://player.vimeo.com/video/1169674089?badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0"
+        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+        title="Digitaliza tu Barbería - Matias Oviedo">
+      </iframe>
+    </div>
+
+    <div class="fu">
+      <a href="agenda.html" class="btn lg">
+        AGENDÁ TU SESIÓN ESTRATÉGICA GRATUITA →
+      </a>
+      <p class="muted" style="margin-top:14px;font-size:.8rem;">✓ Sin costo &nbsp;·&nbsp; ✓ Sin compromiso &nbsp;·&nbsp; ✓ Plazas limitadas</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="wrap">
+    <div class="stats-in">
+      <div class="stat-item"><div class="stat-n">+<span class="num" data-to="50">0</span></div><div class="stat-l">Barberías transformadas</div></div>
+      <div class="stat-item"><div class="stat-n"><span class="num" data-to="3">0</span>x</div><div class="stat-l">Ingresos promedio</div></div>
+      <div class="stat-item"><div class="stat-n"><span class="num" data-to="90">0</span></div><div class="stat-l">Días para resultados</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAIN POINTS -->
+<section class="pain-sec sec">
+  <div class="wrap tc">
+    <div class="eyebrow">El problema</div>
+    <h2 class="t-lg fu">Si sos dueño de barbería, <span class="red">¿te identificás con alguna de estas situaciones?</span></h2>
+    <div class="div c"></div>
+
+    <div class="pain-list stagger">
+      <div class="pain-item">
+        <div class="pain-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+        </div>
+        <p class="pain-t">Trabajás muchas horas y sentís que el negocio depende demasiado de vos</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 11l-3 3M19 11l3 3"/>
+          </svg>
+        </div>
+        <p class="pain-t">Tenés equipo, pero el rendimiento no es consistente</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="2"/>
+            <path d="M9 7h6M12 18h.01"/>
+          </svg>
+        </div>
+        <p class="pain-t">Las redes sociales te consumen tiempo y no siempre traen clientes</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/>
+            <rect x="7" y="13" width="3" height="5"/>
+            <rect x="12" y="9" width="3" height="9"/>
+            <rect x="17" y="5" width="3" height="13"/>
+          </svg>
+        </div>
+        <p class="pain-t">No tenés métricas claras para tomar decisiones con seguridad</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 17 9 11 13 15 21 7"/>
+            <polyline points="14 7 21 7 21 14"/>
+          </svg>
+        </div>
+        <p class="pain-t">Sabés que podrías ganar más, pero no tenés un sistema que lo sostenga</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </div>
+        <p class="pain-t">Tenés conocimiento y talento, pero nunca construiste tu marca personal ni lo monetizaste con cursos o servicios digitales</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/><path d="M12 14c-5 0-8 2-8 3v1h16v-1c0-1-3-3-8-3z"/>
+            <path d="M18 5l2 2-2 2"/><path d="M22 7h-4"/>
+          </svg>
+        </div>
+        <p class="pain-t">Sos barbero con talento real, pero dependés 100% del corte y no sabés cómo expandir eso a algo más grande</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section class="promise-sec sec">
+  <div class="wrap tc">
+    <div class="eyebrow">La solución</div>
+    <h2 class="t-lg fu" style="margin-bottom:42px;">Este sistema nace para <span class="red">resolver eso</span>. No para sumar información suelta.</h2>
+    <div class="promise-box fu scale">
+      <p class="promise-q">
+        "El objetivo es que dejes de dar vueltas en círculo, <strong>tripliques tus ingresos, automatices tu negocio</strong> y crees una empresa rentable en la industria de la barbería — en 90 días o menos. Con un sistema probado. Y si lo necesitás: <strong>nosotros lo ejecutamos por vos.</strong>"
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="outcomes-sec sec">
+  <div class="wrap">
+    <div class="eyebrow tc">Lo que vas a lograr</div>
+    <h2 class="t-lg tc fu" style="margin-bottom:48px;">5 transformaciones reales <span class="red">en tu negocio</span></h2>
+    <div class="outcomes-grid stagger">
+      <div class="out-card">
+        <div class="out-n">01</div>
+        <div class="out-ti">Más ingresos, más clientes, mejor rentabilidad</div>
+        <div class="out-de">Triplicá la cantidad de cortes al mes, mejorá precios, aumentá recompras y venta de servicios y productos complementarios.</div>
+      </div>
+      <div class="out-card">
+        <div class="out-n">02</div>
+        <div class="out-ti">Menos carga operativa y más tiempo libre</div>
+        <div class="out-de">Sistemas de delegación, roles claros y procesos que hacen que tu barbería funcione sin que estés todo el día.</div>
+      </div>
+      <div class="out-card">
+        <div class="out-n">03</div>
+        <div class="out-ti">Equipo más comprometido y eficiente</div>
+        <div class="out-de">Medición de rendimiento por persona, seguimiento y estructura para que tu equipo rinda mejor con menos fricción.</div>
+      </div>
+      <div class="out-card">
+        <div class="out-n">04</div>
+        <div class="out-ti">Presencia digital que atrae clientes</div>
+        <div class="out-de">Sistema de contenido que genera visibilidad y nuevos clientes de forma constante. Solo 3 horas por semana.</div>
+      </div>
+      <div class="out-card">
+        <div class="out-n">05</div>
+        <div class="out-ti">+$3.000 USD mensuales de forma digital</div>
+        <div class="out-de">Creación de un negocio digital paralelo — formaciones, servicios o productos — para generar ingresos recurrentes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MID STRIPE CTA -->
+<div class="stripe">
+  <div class="stripe-orb2" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="stripe-lab">¿Listo para transformar tu barbería?</p>
+    <h3 class="stripe-ti">Agendá tu sesión estratégica gratuita ahora</h3>
+    <a href="agenda.html" class="btn inv">
+      RESERVAR MI SESIÓN →
+    </a>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testi-sec sec">
+  <div class="wrap">
+    <div class="eyebrow tc">Casos reales</div>
+    <h2 class="t-lg tc fu" style="margin-bottom:10px;">Lo que dicen quienes ya <span class="red">transformaron su barbería</span></h2>
+    <p class="muted tc" style="font-size:.87rem;margin-bottom:46px;">+50 barberías en Argentina, Uruguay y España. Resultados medibles, no promesas.</p>
+
+    <div class="testi-grid stagger">
+
+      <!-- Josue -->
+      <div class="testi-card">
+        <div class="testi-img-wrap">
+          <img src="josue lezcano.jpg" alt="Josue Lezcano" class="testi-img">
+        </div>
+        <div class="testi-body">
+          <div class="testi-res">✓ Récord de facturación · Cortaba todos los días → ahora solo 3 días y gana el doble</div>
+          <p class="testi-q">No sabía crear contenido estratégico. Con su primer video atrajo 11 clientes nuevos. Profesionalizó todo su negocio y formó un equipo de alto rendimiento.</p>
+          <div class="testi-na">Josue Lezcano</div>
+          <div class="testi-ro">Dueño de Boozbarberia · Argentina</div>
+        </div>
+      </div>
+
+      <!-- Ezequiel -->
+      <div class="testi-card">
+        <div class="testi-img-wrap">
+          <img src="ezeacosta.jpg" alt="Ezequiel Acosta" class="testi-img">
+        </div>
+        <div class="testi-body">
+          <div class="testi-res">✓ Ocupación del 40% al 60% en 2 meses · 6 alumnos 1:1 en su curso digital</div>
+          <p class="testi-q">Dependía únicamente del boca en boca y su equipo no rendía. En 6 meses: récord de facturación histórica. Hoy corta la mitad del tiempo que antes.</p>
+          <div class="testi-na">Ezequiel Acosta</div>
+          <div class="testi-ro">Dueño de Acostabarberuy · Uruguay</div>
+        </div>
+      </div>
+
+      <!-- Jeffrey -->
+      <div class="testi-card">
+        <div class="testi-img-wrap">
+          <img src="jefjef.jpg" alt="Jeffrey Jefferson" class="testi-img">
+        </div>
+        <div class="testi-body">
+          <div class="testi-res">✓ De no tener redes ni clientela → experto reconocido en Lyon, Francia</div>
+          <p class="testi-q">No vivía de la barbería, casi no tenía clientela. Hoy lo reconocen en su zona, se posicionó como experto y vive al 100% gracias a la barbería.</p>
+          <div class="testi-na">Jeffrey Jefferson</div>
+          <div class="testi-ro">Barbero · Lyon, Francia</div>
+        </div>
+      </div>
+
+      <!-- Uriel -->
+      <div class="testi-card">
+        <div class="testi-img-wrap">
+          <img src="uriiba.jpg" alt="Uriel Ibañez" class="testi-img">
+        </div>
+        <div class="testi-body">
+          <div class="testi-res">✓ De cortar todos los días → solo 3 días · Récord de facturación sostenido</div>
+          <p class="testi-q">Cortaba todos los días y no estaba conforme. En 90 días: ocupación completa, equipo mejorado y un sistema para medir todo lo que pasa.</p>
+          <div class="testi-na">Uriel Ibañez</div>
+          <div class="testi-ro">Dueño de Nabibarbershop · Argentina</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section class="incl-sec sec">
+  <div class="wrap">
+    <div class="eyebrow tc">Todo lo que incluye</div>
+    <h2 class="t-lg tc fu" style="margin-bottom:12px;">No es un curso. Es el sistema que <span class="red">ejecuta tu barbería</span></h2>
+    <p class="muted tc" style="font-size:.86rem;margin-bottom:46px;max-width:540px;margin-left:auto;margin-right:auto;">Matias y su equipo no solo te guían — ejecutan con vos y, cuando lo necesitás, por vos. Consultoría, agencia o híbrido: elegís el nivel.</p>
+
+    <div class="incl-grid stagger">
+      <div class="inc-item"><div class="inc-ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div><div class="inc-ti">Clases semanales en vivo + grabadas</div><div class="inc-de">Todos los lunes: mentalidad, liderazgo, sistemas, marketing, ventas y crecimiento personal.</div></div></div>
+      <div class="inc-item"><div class="inc-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div><div class="inc-ti">Plan de acción personalizado</div><div class="inc-de">En los primeros 10 días: tu hoja de ruta con objetivos y estrategias para los próximos 6 meses.</div></div></div>
+      <div class="inc-item"><div class="inc-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 8.18 19.79 19.79 0 0 1 1 4.18C1 3.09 1.86 2 2.92 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="inc-ti">Llamadas 1-1 personalizadas</div><div class="inc-de">Análisis directo de tu negocio, métricas y próximos pasos con Matias o su equipo.</div></div></div>
+      <div class="inc-item"><div class="inc-ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><div class="inc-ti">Acompañamiento cercano 24/7</div><div class="inc-de">WhatsApp privado directo + comunidad exclusiva con dueños de negocio escalando.</div></div></div>
+      <div class="inc-item"><div class="inc-ico"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/><path d="M2 20c0-4 4-7 10-7s10 3 10 7"/><path d="M17 8l2 2 2-2M21 10h-4"/></svg></div><div><div class="inc-ti">Herramientas de IA para barberos</div><div class="inc-de">GPTs y agentes personalizados: contenido, métricas, planificación semanal y turnos.</div></div></div>
+      <div class="inc-item"><div class="inc-ico"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div><div><div class="inc-ti">SOPs y guías validadas</div><div class="inc-de">Material listo para tu negocio físico o digital. Sin improvisar, sin partir de cero.</div></div></div>
+      <div class="inc-item"><div class="inc-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="inc-ti">Beneficio exclusivo Sancor Seguros</div><div class="inc-de">La mejor cotización en seguros para tu negocio a través de nuestra alianza exclusiva.</div></div></div>
+      <div class="inc-item"><div class="inc-ico"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div><div class="inc-ti">Asesoría en expansión y locales</div><div class="inc-de">Red de agentes inmobiliarios para encontrar el mejor local para tu próxima barbería.</div></div></div>
+      <div class="inc-item"><div class="inc-ico"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="inc-ti">Programa de afiliados</div><div class="inc-de">Recomendá y ganá comisión, llamadas adicionales y meses extra de servicio.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-sec sec">
+  <div class="wrap">
+    <div class="about-box">
+      <div class="eyebrow">Quién está detrás</div>
+      <h2 class="t-md fu" style="margin-bottom:22px;">Matias Oviedo</h2>
+      <p class="fu">Dueño de barbería, emprendedor y estratega especializado en la industria barbera. Construyó el ecosistema de escala que primero transformó su propia barbería y hoy replica en las de sus clientes — validado en Argentina, Uruguay y España.</p>
+      <p class="fu">Su equipo actúa como consultor, co-ejecutor o agencia total: cubren estrategia, sistemas, contenido y digital. Para que vos dejes de hacer todo solo y empieces a construir algo que escale.</p>
+      <div class="about-sts fu">
+        <div class="about-st"><strong>+50</strong><span>Barberías transformadas</span></div>
+        <div class="about-st"><strong>3x</strong><span>Promedio de crecimiento</span></div>
+        <div class="about-st"><strong>3</strong><span>Países con resultados</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="fcta">
+  <div class="wrap tc">
+    <div class="eyebrow">¿Estás listo?</div>
+    <h2 class="t-xl fcta-ti fu">Tu barbería puede trabajar <span class="red">para vos</span></h2>
+    <p class="fcta-sub fu">Agendá una sesión estratégica gratuita. Analizamos tu negocio y te mostramos exactamente qué pasos seguir para triplicar tus ingresos.</p>
+    <a href="agenda.html" class="btn lg fu">
+      AGENDÁ TU SESIÓN GRATUITA AHORA →
+    </a>
+    <p class="fcta-note fu">✓ 100% gratuita &nbsp;·&nbsp; ✓ Sin compromiso &nbsp;·&nbsp; ✓ Solo para dueños serios</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <p>© 2026 Matias Oviedo · Digitaliza tu Barbería · Todos los derechos reservados</p>
+  </div>
+</footer>
+
+<script>
+  // — Scroll progress bar —
+  const prog = document.querySelector('.scroll-prog');
+  window.addEventListener('scroll', () => {
+    const s = window.scrollY;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = `${(s / h) * 100}%`;
+  }, { passive: true });
+
+  // — Nav CTA reveal —
+  const navBtn = document.getElementById('nav-btn');
+  const hero   = document.querySelector('.hero');
+  const heroObs = new IntersectionObserver(([e]) => {
+    navBtn.classList.toggle('show', !e.isIntersecting);
+  }, { threshold: 0 });
+  if (hero && navBtn) heroObs.observe(hero);
+
+  // — Scroll reveal —
+  const fuEls = document.querySelectorAll('.fu, .stagger');
+  const fuObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('v'); fuObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  fuEls.forEach(el => fuObs.observe(el));
+
+  // — Hero entrance —
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.hero .fu').forEach((el, i) => {
+      setTimeout(() => el.classList.add('v'), 80 + i * 140);
+    });
+  });
+
+  // — Stat number count-up —
+  const counters = document.querySelectorAll('.num');
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const to = parseInt(el.dataset.to, 10);
+      const dur = 1400;
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.floor(eased * to);
+        if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = to;
+      };
+      requestAnimationFrame(tick);
+      countObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => countObs.observe(c));
+
+  // — Cursor follow spotlight on cards —
+  const spotEls = document.querySelectorAll('.pain-item, .out-card, .inc-item, .testi-card');
+  spotEls.forEach(el => {
+    el.addEventListener('mousemove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+</script>
 </body>
 </html>

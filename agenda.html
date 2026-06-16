@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendá tu Sesión Gratuita | Digitaliza tu Barbería</title>
+  <meta name="description" content="Reservá tu sesión estratégica gratuita con Matias Oviedo y descubrí cómo triplicar los ingresos de tu barbería.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bordo: #8B1A2F;
+      --bordo-h: #A82038;
+      --bordo-glow: #D44060;
+      --bg: #080808;
+      --bg2: #0E0E0E;
+      --surf: #141414;
+      --surf2: #1C1C1C;
+      --text: #FFFFFF;
+      --text2: #CCCCCC;
+      --muted: #888888;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Inter', -apple-system, sans-serif;
+      line-height: 1.6; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Scroll progress */
+    .scroll-prog {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0;
+      background: linear-gradient(90deg, var(--bordo), var(--bordo-glow));
+      box-shadow: 0 0 12px rgba(212,64,96,.6); z-index: 9999;
+      transition: width .08s linear;
+    }
+
+    .red {
+      color: var(--bordo-glow);
+      text-shadow: 0 0 12px rgba(212,64,96,.5), 0 0 24px rgba(212,64,96,.25);
+      animation: neonPulse 3.5s ease-in-out infinite;
+    }
+    @keyframes neonPulse {
+      0%, 100% { text-shadow: 0 0 12px rgba(212,64,96,.5), 0 0 24px rgba(212,64,96,.25); }
+      50% { text-shadow: 0 0 18px rgba(212,64,96,.75), 0 0 36px rgba(212,64,96,.45); }
+    }
+
+    /* — Nav — */
+    .nav {
+      background: rgba(8,8,8,.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,.06); padding: 14px 0;
+      position: sticky; top: 0; z-index: 998;
+    }
+    .nav-in {
+      max-width: 960px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .nav-logo { font-size: .9rem; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; }
+    .nav-logo span { color: var(--bordo-glow); text-shadow: 0 0 14px rgba(212,64,96,.5); }
+    .nav-back {
+      font-size: .78rem; font-weight: 600; color: var(--muted);
+      display: flex; align-items: center; gap: 6px;
+      transition: color .3s var(--ease), transform .3s var(--ease);
+    }
+    .nav-back:hover { color: var(--text); transform: translateX(-3px); }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* — Hero — */
+    .hero {
+      padding: 60px 0 44px; text-align: center; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+      width: 800px; height: 480px; pointer-events: none;
+      background: radial-gradient(ellipse, rgba(139,26,47,.22) 0%, transparent 65%);
+      animation: floatGlow 10s ease-in-out infinite;
+    }
+    .hero::after {
+      content: ''; position: absolute; top: 100px; right: 5%;
+      width: 300px; height: 300px; pointer-events: none;
+      background: radial-gradient(circle, rgba(212,64,96,.1) 0%, transparent 70%);
+      animation: floatGlow 14s ease-in-out infinite reverse;
+    }
+    @keyframes floatGlow {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-30px); }
+    }
+    .hero > * { position: relative; z-index: 1; }
+
+    .eyebrow {
+      display: inline-block; font-size: .68rem; font-weight: 700;
+      letter-spacing: .16em; text-transform: uppercase; color: var(--bordo-glow);
+      background: rgba(139,26,47,.1); border: 1px solid rgba(139,26,47,.3);
+      padding: 6px 14px; border-radius: 100px; margin-bottom: 16px;
+      box-shadow: 0 0 24px rgba(212,64,96,.1), inset 0 0 12px rgba(212,64,96,.06);
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp .8s var(--ease) .1s forwards;
+    }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 4.5vw, 2.6rem); font-weight: 900;
+      line-height: 1.1; letter-spacing: -.025em; margin-bottom: 14px;
+      max-width: 720px; margin-left: auto; margin-right: auto;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp .8s var(--ease) .22s forwards;
+    }
+    .hero p {
+      font-size: .98rem; color: var(--text2); max-width: 500px;
+      margin: 0 auto 36px;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp .8s var(--ease) .35s forwards;
+    }
+
+    .pills {
+      display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 44px;
+      opacity: 0; animation: fadeUp .8s var(--ease) .48s forwards;
+    }
+    .pill {
+      background: var(--surf); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 100px; padding: 8px 16px;
+      font-size: .78rem; font-weight: 600; color: var(--text2);
+      display: flex; align-items: center; gap: 7px;
+      transition: border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
+    }
+    .pill:hover {
+      border-color: rgba(139,26,47,.4); transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,.3), 0 0 16px rgba(139,26,47,.15);
+    }
+    .pill-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--bordo-glow); flex-shrink: 0;
+      box-shadow: 0 0 8px rgba(212,64,96,.7);
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { box-shadow: 0 0 8px rgba(212,64,96,.7); }
+      50% { box-shadow: 0 0 14px rgba(212,64,96,1), 0 0 20px rgba(212,64,96,.6); }
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 28px;
+      align-items: start;
+      padding-bottom: 88px;
+    }
+
+    /* Calendly box */
+    .cal-box {
+      background: var(--surf); border: 1px solid rgba(255,255,255,.07);
+      border-radius: 22px; overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(139,26,47,.2),
+        0 32px 80px rgba(0,0,0,.55),
+        0 0 50px rgba(139,26,47,.12);
+      opacity: 0; transform: translateY(30px);
+      animation: fadeUp .9s var(--ease) .6s forwards;
+      transition: box-shadow .5s var(--ease);
+    }
+    .cal-box:hover {
+      box-shadow:
+        0 0 0 1px rgba(139,26,47,.35),
+        0 36px 90px rgba(0,0,0,.65),
+        0 0 60px rgba(139,26,47,.2);
+    }
+    .calendly-inline-widget {
+      min-width: 280px; height: 700px;
+    }
+
+    /* Side panel */
+    .side { display: flex; flex-direction: column; gap: 18px; }
+
+    .side-card {
+      background: var(--surf); border: 1px solid rgba(255,255,255,.07);
+      border-radius: 16px; padding: 22px 20px;
+      transition: border-color .4s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease);
+      position: relative; overflow: hidden;
+      opacity: 0; transform: translateX(20px);
+    }
+    .side-card.v { animation: slideInRight .8s var(--ease) forwards; }
+    .side-card::before {
+      content: ''; position: absolute; inset: 0; border-radius: 16px;
+      background: radial-gradient(350px circle at var(--mx,50%) var(--my,50%), rgba(212,64,96,.08) 0%, transparent 60%);
+      opacity: 0; transition: opacity .4s var(--ease); pointer-events: none;
+    }
+    .side-card:hover {
+      border-color: rgba(139,26,47,.35); transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.4), 0 0 24px rgba(139,26,47,.1);
+    }
+    .side-card:hover::before { opacity: 1; }
+    @keyframes slideInRight { to { opacity: 1; transform: translateX(0); } }
+
+    .side-card-title {
+      font-size: .76rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--bordo-glow); margin-bottom: 16px;
+      text-shadow: 0 0 12px rgba(212,64,96,.3);
+      position: relative;
+    }
+
+    /* Steps list */
+    .steps-list { display: grid; gap: 16px; position: relative; }
+    .step-row { display: flex; gap: 12px; align-items: flex-start; }
+    .step-badge {
+      width: 30px; height: 30px; min-width: 30px; border-radius: 9px;
+      background: rgba(139,26,47,.18); border: 1px solid rgba(139,26,47,.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .76rem; font-weight: 800; color: var(--bordo-glow);
+      flex-shrink: 0; box-shadow: 0 0 12px rgba(212,64,96,.15);
+    }
+    .step-row-text strong { font-size: .87rem; display: block; margin-bottom: 3px; }
+    .step-row-text span  { font-size: .78rem; color: var(--muted); line-height: 1.55; }
+
+    /* Mini testimonial */
+    .mini-testi {
+      background: rgba(139,26,47,.08); border: 1px solid rgba(139,26,47,.22);
+      border-radius: 12px; padding: 16px;
+      position: relative;
+    }
+    .mini-testi p { font-size: .83rem; color: var(--text2); font-style: italic; line-height: 1.65; margin-bottom: 10px; }
+    .mini-testi-name { font-size: .76rem; font-weight: 700; }
+    .mini-testi-role { font-size: .72rem; color: var(--muted); }
+
+    /* Urgency */
+    .urgency {
+      background: rgba(139,26,47,.12); border: 1px solid rgba(139,26,47,.3);
+      border-radius: 10px; padding: 13px 16px;
+      display: flex; gap: 10px; align-items: center;
+      font-size: .82rem; color: var(--text2); line-height: 1.5;
+      box-shadow: inset 0 0 16px rgba(212,64,96,.06);
+    }
+    .urgency-ico { font-size: 1.05rem; flex-shrink: 0; filter: drop-shadow(0 0 6px rgba(212,64,96,.5)); }
+    .urgency strong { color: var(--bordo-glow); }
+
+    /* Guarantee */
+    .guarantee { display: flex; gap: 12px; align-items: flex-start; position: relative; }
+    .guarantee-ico { font-size: 1.5rem; flex-shrink: 0; filter: drop-shadow(0 0 8px rgba(212,64,96,.4)); }
+    .guarantee-text strong { font-size: .9rem; display: block; margin-bottom: 4px; }
+    .guarantee-text span  { font-size: .8rem; color: var(--muted); line-height: 1.55; }
+
+    /* Footer */
+    footer {
+      background: var(--surf); border-top: 1px solid rgba(255,255,255,.06);
+      padding: 26px 0; text-align: center;
+    }
+    footer p { font-size: .74rem; color: var(--muted); }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+      .side { display: grid; grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 48px 0 36px; }
+      .side { grid-template-columns: 1fr; }
+      .pills { gap: 8px; }
+      .calendly-inline-widget { height: 620px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="scroll-prog"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-in">
+    <div class="nav-logo">Digitaliza <span>tu Barbería</span></div>
+    <a href="index.html" class="nav-back">← Volver al video</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Sesión estratégica gratuita</div>
+    <h1>Agendá tu llamada y <span class="red">descubrí el plan exacto</span> para tu barbería</h1>
+    <p>En 45 minutos analizamos tu negocio, identificamos los bloqueos y te mostramos el camino claro para triplicar tus ingresos.</p>
+
+    <div class="pills">
+      <div class="pill"><div class="pill-dot"></div>100% gratuita</div>
+      <div class="pill"><div class="pill-dot"></div>Sin compromiso</div>
+      <div class="pill"><div class="pill-dot"></div>+50 barberías transformadas</div>
+      <div class="pill"><div class="pill-dot"></div>Plazas limitadas</div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYOUT -->
+<div class="wrap">
+  <div class="layout">
+
+    <!-- CALENDLY EMBED -->
+    <div class="cal-box">
+      <div
+        class="calendly-inline-widget"
+        data-url="https://calendly.com/matiovierro/sesion-de-consultoria-1-a-1-clon?hide_gdpr_banner=1&background_color=141414&text_color=ffffff&primary_color=8B1A2F"
+        style="min-width:280px;height:700px;">
+      </div>
+      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    </div>
+
+    <!-- SIDE PANEL -->
+    <div class="side">
+
+      <div class="side-card">
+        <div class="side-card-title">¿Qué pasa en la sesión?</div>
+        <div class="steps-list">
+          <div class="step-row">
+            <div class="step-badge">1</div>
+            <div class="step-row-text">
+              <strong>Diagnóstico de tu barbería</strong>
+              <span>Analizamos dónde estás hoy: facturación, equipo, redes y operaciones.</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-badge">2</div>
+            <div class="step-row-text">
+              <strong>Identificamos los bloqueos</strong>
+              <span>Detectamos qué te está frenando de llegar al siguiente nivel.</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-badge">3</div>
+            <div class="step-row-text">
+              <strong>Te mostramos el plan exacto</strong>
+              <span>Los pasos concretos para triplicar tus ingresos en 90 días.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <div class="urgency">
+          <span class="urgency-ico">🔥</span>
+          <span><strong>Plazas limitadas esta semana.</strong> Matias trabaja con un número reducido de clientes para garantizar resultados reales.</span>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <div class="side-card-title">Lo que dicen los que ya lo hicieron</div>
+        <div class="mini-testi">
+          <p>"En 90 días pasé de cortar todos los días a solo 3 días por semana y sigo ganando el doble. El sistema de Matias cambia todo."</p>
+          <div class="mini-testi-name">Josue Lezcano</div>
+          <div class="mini-testi-role">Dueño de Boozbarberia · Argentina</div>
+        </div>
+        <div class="mini-testi" style="margin-top:12px;">
+          <p>"En 2 meses pasé del 40% al 60% de ocupación y lancé mi propio curso digital con 6 alumnos pagos."</p>
+          <div class="mini-testi-name">Ezequiel Acosta</div>
+          <div class="mini-testi-role">Dueño de Acostabarberuy · Uruguay</div>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <div class="guarantee">
+          <span class="guarantee-ico">🛡️</span>
+          <div class="guarantee-text">
+            <strong>Sesión 100% sin riesgo</strong>
+            <span>Esta llamada es gratuita y sin compromiso. Si no es lo que necesitás, no hay problema. Si es para vos, vas a salir con un plan claro.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Matias Oviedo · Digitaliza tu Barbería · Todos los derechos reservados</p>
+</footer>
+
+<script>
+  // Scroll progress
+  const prog = document.querySelector('.scroll-prog');
+  window.addEventListener('scroll', () => {
+    const s = window.scrollY;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = `${(s / h) * 100}%`;
+  }, { passive: true });
+
+  // Side cards stagger reveal
+  const sideCards = document.querySelectorAll('.side-card');
+  const sideObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const idx = Array.from(sideCards).indexOf(e.target);
+        setTimeout(() => e.target.classList.add('v'), 700 + idx * 110);
+        sideObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  sideCards.forEach(el => sideObs.observe(el));
+
+  // Cursor follow on side cards
+  document.querySelectorAll('.side-card').forEach(el => {
+    el.addEventListener('mousemove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+
+  // Redirect after Calendly booking
+  window.addEventListener('message', function(e) {
+    if (e.data.event && e.data.event === 'calendly.event_scheduled') {
+      window.location.href = 'thank-you.html';
+    }
+  });
+</script>
+</body>
+</html>
